@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>記事検索</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="search-panel" aria-labelledby="page-title">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">Article Finder</p>
+            <h1 id="page-title">記事検索</h1>
+          </div>
+          <div class="status-pill" id="statusPill">待機中</div>
+        </div>
+
+        <form id="searchForm" class="search-form">
+          <label class="field-label" for="keywordInput">検索ワード</label>
+          <div class="search-row">
+            <input id="keywordInput" name="keyword" type="search" autocomplete="off" placeholder="企業名、技術名、人物名など" required>
+            <button type="submit" id="searchButton">検索</button>
+          </div>
+
+          <div class="controls-row" aria-label="検索元">
+            <label class="check-chip">
+              <input type="checkbox" name="source" value="google" checked>
+              <span>Googleニュース</span>
+            </label>
+            <label class="check-chip">
+              <input type="checkbox" name="source" value="nikkei" checked>
+              <span>日経新聞</span>
+            </label>
+            <label class="check-chip">
+              <input type="checkbox" name="source" value="newspicks" checked>
+              <span>NewsPicks</span>
+            </label>
+            <label class="check-chip">
+              <input type="checkbox" name="source" value="public-agencies" checked>
+              <span>公的機関</span>
+            </label>
+            <label class="check-chip">
+              <input type="checkbox" name="source" value="gdelt">
+              <span>GDELT</span>
+            </label>
+          </div>
+
+          <div class="filter-row">
+            <fieldset class="period-control" aria-label="期間">
+              <legend>期間</legend>
+              <label>
+                <input type="radio" name="period" value="all" checked>
+                <span>全期間</span>
+              </label>
+              <label>
+                <input type="radio" name="period" value="month">
+                <span>過去1か月</span>
+              </label>
+              <label>
+                <input type="radio" name="period" value="week">
+                <span>過去1週間</span>
+              </label>
+            </fieldset>
+            <label class="switch-line">
+              <input type="checkbox" id="bodyCheck" checked>
+              <span>本文一致を確認</span>
+            </label>
+            <label class="switch-line">
+              <input type="checkbox" id="strictBody">
+              <span>本文一致のみ</span>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="summary-strip" id="summaryStrip" hidden>
+        <div>
+          <strong id="totalCount">0</strong>
+          <span>件</span>
+        </div>
+        <div>
+          <strong id="bodyCount">0</strong>
+          <span>本文一致</span>
+        </div>
+        <div>
+          <strong id="metadataCount">0</strong>
+          <span>見出し一致</span>
+        </div>
+        <div>
+          <strong id="unavailableCount">0</strong>
+          <span>本文未確認</span>
+        </div>
+      </section>
+
+      <section id="messageArea" class="message-area" aria-live="polite"></section>
+      <section id="results" class="results" aria-live="polite"></section>
+    </main>
+
+    <template id="resultTemplate">
+      <article class="result-card">
+        <div class="result-topline">
+          <span class="source-badge"></span>
+          <span class="date-text"></span>
+        </div>
+        <h2></h2>
+        <p class="snippet"></p>
+        <div class="match-row"></div>
+        <div class="result-actions">
+          <span class="provider"></span>
+          <a target="_blank" rel="noopener noreferrer">記事を開く</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

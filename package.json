@@ -1,0 +1,12 @@
+{
+  "name": "news-pick-article-search",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ニュース記事を横断検索し、本文一致を確認するローカルWebアプリ",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
